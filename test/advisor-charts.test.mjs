@@ -51,3 +51,15 @@ test('HistoryChart renders passed-in data, no hardcoded series', () => {
   assert.ok(!/const SERIES\s*=/.test(s), 'hardcoded fake series is back');
   assert.ok(s.includes('points'), 'HistoryChart must take a points prop');
 });
+
+// 2026-12-08 (Advisor bundle r3, A4): PerfTable shows ETF_PERF fixtures, so its
+// caption must not claim live yfinance data or a 10k-path projection.
+test('PerfTable caption says fixtures, not live market data', () => {
+  const s = src('PerfTable.tsx');
+  assert.ok(
+    s.includes('Illustrative historical fixtures and a seeded demo projection; not live market data.'),
+    'PerfTable caption must say it is not live market data',
+  );
+  assert.ok(!s.includes('yfinance'), 'live-data claim is back');
+  assert.ok(!s.includes('10k'), 'fake 10k-path claim is back');
+});
