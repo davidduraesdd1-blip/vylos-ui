@@ -43,7 +43,7 @@ export function PerfTable({ level }: PerfTableProps) {
             fontFamily: 'var(--font-mono)',
           }}
         >
-          1Y/3Y/5Y historical from yfinance (live fallback chain) + 10k-path forward projection.
+          Illustrative historical fixtures and a seeded demo projection; not live market data.
         </p>
         <div
           style={{
